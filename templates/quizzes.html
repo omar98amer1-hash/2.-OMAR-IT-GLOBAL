@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}ئەزموون | OMAR IT{% endblock %}
+{% block content %}
+<div style="margin-bottom:20px;"><h1>ئەزموونێن سایبەر سکیوریتی (Quizzes)</h1><p style="color:var(--muted);">کۆرسەکێ هەڵبژێرە، بەرسڤان بدە و نمرە + شڕۆڤەکرنا دروست وەرگرە.</p></div>
+<div class="grid" style="grid-template-columns:1fr 2fr;align-items:start;">
+  <aside class="grid" style="gap:16px;">
+    <div class="card"><h3 style="margin-bottom:12px;">کۆرسان هەڵبژێرە</h3><div style="display:flex;flex-direction:column;gap:8px;">
+      {% for c in courses %}<button type="button" class="btn btn-outline load-quiz-btn" data-course-id="{{ c.id }}" style="justify-content:space-between;text-align:right;"><span>{{ c.title }}</span><span class="badge badge-foundations">{{ c.q_count }}</span></button>{% endfor %}
+    </div></div>
+    {% if user and attempts %}<div class="card"><h3 style="margin-bottom:10px;">ئەنجامێن تە</h3>
+      {% for a in attempts %}<div style="padding:8px;background:var(--surface-2);border-radius:8px;margin-bottom:6px;font-size:0.86rem;"><strong>{{ a.course_title }}</strong> — <span style="color:{% if a.percentage >= 60 %}var(--green){% else %}var(--crimson){% endif %};">{{ a.score }}/{{ a.total }} ({{ a.percentage }}%)</span></div>{% endfor %}
+    </div>{% endif %}
+  </aside>
+  <section class="card" id="quizContainer"><p style="color:var(--muted);">کۆرسەکێ ژ لیستا ڕاستێ هەڵبژێرە.</p></section>
+</div>
+{% endblock %}

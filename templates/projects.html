@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}پرۆژێن پراکتیکی | OMAR IT{% endblock %}
+{% block content %}
+<div style="margin-bottom:20px;">
+  <h1>پرۆژێن پراکتیکی یێن سایبەر سکیوریتی (Hands-On Projects)</h1>
+  <p style="color:var(--muted);">ئەڤان پرۆژان جێبەجێ بکە بۆ پۆرتفۆلیۆیا خۆ یا پرۆفێشناڵ و ئەنجامێن خۆ تۆمار بکە دا XP وەرگری.</p>
+</div>
+<div class="grid grid-2">
+  {% for p in projects %}
+  <article class="card" style="display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="badge badge-{{ p.track }}">{{ p.difficulty|upper }} • +{{ p.xp_reward }} XP</span>
+      {% if p.id in my_subs %}<span class="badge badge-solved">✓ هاتە ناردن ({{ my_subs[p.id].status }})</span>{% endif %}
+    </div>
+    <h2>{{ p.title }}</h2>
+    <p style="color:var(--muted);">{{ p.description }}</p>
+    <div style="background:var(--surface-2);padding:12px;border-radius:8px;white-space:pre-line;font-size:0.9rem;"><strong>پێنگاڤێن جێبەجێکرنێ:</strong><br>{{ p.steps_text }}</div>
+    <p style="font-size:0.88rem;color:var(--blue);"><strong>داخوازی (Deliverable):</strong> {{ p.deliverable }}</p>
+    {% if user %}
+    <form class="project-submit-form" data-project-id="{{ p.id }}" style="border-top:1px solid var(--border);padding-top:12px;">
+      <div class="form-group"><input type="url" name="submission_url" placeholder="لینکێ GitHub یان ڕاپۆرتێ (ئارەزوومەندانە)" style="direction:ltr;"></div>
+      <div class="form-group"><textarea name="notes" placeholder="کورتەیا ئەنجامێن تە و فەرمانێن بکارهاتی..." required minlength="10"></textarea></div>
+      <button type="submit" class="btn btn-green btn-sm">ناردنا پرۆژەی (+{{ p.xp_reward }} XP)</button>
+    </form>
+    {% else %}<a href="/auth?next=/projects" class="btn btn-outline btn-sm">بچە ژوور بۆ ناردنا پرۆژەی</a>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

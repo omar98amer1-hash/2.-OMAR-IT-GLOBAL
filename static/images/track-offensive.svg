@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" fill="none">
+  <rect width="440" height="200" rx="14" fill="#190b14"/>
+  <circle cx="220" cy="100" r="64" fill="#25101d" stroke="#f43f5e" stroke-width="3"/>
+  <circle cx="220" cy="100" r="38" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="138" y1="100" x2="302" y2="100" stroke="#f43f5e" stroke-width="1.5" stroke-opacity="0.6"/>
+  <line x1="220" y1="22" x2="220" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-opacity="0.6"/>
+  <text x="220" y="96" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="15" font-weight="bold">RED TEAM</text>
+  <text x="220" y="116" text-anchor="middle" fill="#fda4af" font-family="monospace" font-size="10">ETHICAL PENTESTING</text>
+</svg>

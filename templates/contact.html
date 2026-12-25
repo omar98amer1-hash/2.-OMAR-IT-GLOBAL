@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}پەیوەندی | OMAR IT{% endblock %}
+{% block content %}
+<div class="grid grid-2" style="max-width:960px;margin:0 auto;align-items:start;">
+  <div class="card">
+    <h1 style="margin-bottom:10px;">پەیوەندی ب OMAR IT بکە</h1>
+    <p style="color:var(--muted);margin-bottom:14px;">پەیاما تە ڕاستەوخۆ د داتابەیسێ دا دهێتە هەڵگرتن و د پانێلا ئەدمینی دا دهێتە دیتن.</p>
+    <ul style="padding-right:20px;color:var(--muted);">
+      <li>خۆدانێ پلاتفۆرمێ: <strong>OMAR IT Cyber Academy</strong></li>
+      <li>جهـ: {{ site_settings.contact_location or 'دهۆک — کوردستان' }}</li>
+      <li>ئیمەیل: {{ site_settings.contact_email or 'contact@omarit.local' }}</li>
+    </ul>
+  </div>
+  <div class="card">
+    <form id="contactForm">
+      <div class="form-group"><label>ناڤێ تە</label><input type="text" name="name" required></div>
+      <div class="form-group"><label>ئیمەیل</label><input type="email" name="email" required style="direction:ltr;"></div>
+      <div class="form-group"><label>بابەت</label><input type="text" name="subject" required></div>
+      <div class="form-group"><label>پەیام</label><textarea name="message" required minlength="10"></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">ناردنا پەیامێ</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

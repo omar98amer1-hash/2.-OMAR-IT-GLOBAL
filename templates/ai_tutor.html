@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}OMAR IT AI — یاریدەدەرێ زیرەک یێ فێربوونێ{% endblock %}
+{% block content %}
+<div class="grid" style="grid-template-columns:1fr 2.2fr;align-items:start;">
+  <aside class="card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <img src="/static/images/logo-omar-it.svg" alt="OMAR IT AI" style="width:44px;height:44px;">
+      <div><h2>OMAR IT AI</h2><span class="badge {% if ai_enabled %}badge-solved{% else %}badge-offensive{% endif %}">{% if ai_enabled %}کارایە (Online){% else %}ڕاگرتییە{% endif %}</span></div>
+    </div>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">یاریدەدەرێ زیرەک یێ فەرمی یێ ئەکادیمیا <strong>OMAR IT</strong> ب کوردی بەهدینی. ب هەمی کۆرس، وانە و تاقیگەهێن مالپەڕی ڤە گرێداییە.</p>
+    <div class="form-group">
+      <label>گرێدانا پرسیارێ ب وانەیەکا دیارکری ڤە (ئارەزوومەندانە)</label>
+      <select id="aiLessonContext">
+        <option value="">هەمی پرۆگرامێ ئەکادیمیا OMAR IT</option>
+        {% for l in lessons %}
+          <option value="{{ l.id }}">{{ l.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;">
+      <strong style="font-size:0.86rem;color:var(--blue);">پرسیارێن ئامادە:</strong>
+      <button type="button" class="btn btn-outline btn-sm ai-quick-q" data-q="جوداهیا د ناڤبەرا Blue Team و Red Team دا چییە؟">جوداهیا Blue Team و Red Team چییە؟</button>
+      <button type="button" class="btn btn-outline btn-sm ai-quick-q" data-q="SQL Injection چییە و چاوا ب Parameterized Query چارەسەر دبیت؟">SQL Injection چاوا چارەسەر دبیت؟</button>
+      <button type="button" class="btn btn-outline btn-sm ai-quick-q" data-q="فەرمانێن هەری گرنگ یێن Linux بۆ دەستپێکان چنە؟">فەرمانێن گرنگ یێن لینوکس چنە؟</button>
+    </div>
+  </aside>
+
+  <section class="card">
+    <h1 style="font-size:1.35rem;margin-bottom:12px;">گفتوگۆ دگەل OMAR IT AI</h1>
+    <div class="chat-box" id="aiChatBox">
+      <div class="chat-msg ai"><strong>OMAR IT AI</strong>سلاڤ! ئەز OMAR IT AI مە — یاریدەدەرێ فێربوونا سایبەر سکیوریتی ل ئەکادیمیا OMAR IT. هەر پرسیارەکا تە ل سەر کۆرس، لینوکس، تۆڕان، بەرگری یان تاقیگەهان هەیە بنڤیسە!</div>
+      {% for h in history %}
+      <div class="chat-msg user"><strong>تۆ</strong>{{ h.question }}</div>
+      <div class="chat-msg ai"><strong>OMAR IT AI</strong>{{ h.answer }}</div>
+      {% endfor %}
+    </div>
+    {% if user and ai_enabled %}
+    <form id="aiChatForm" style="display:flex;gap:10px;">
+      <input type="text" id="aiQuestionInput" name="question" placeholder="پرسیارا خۆ ب کوردی بەهدینی یان ئینگلیزی بنڤیسە..." required>
+      <button type="submit" class="btn btn-primary" id="aiSendBtn">ناردن</button>
+    </form>
+    {% elif not ai_enabled %}
+    <p style="color:var(--crimson);">خزمەتگوزاریا OMAR IT AI د ڤێ دەمێ دا ژ لایێ ئەدمینی ڤە هاتییە ڕاگرتن.</p>
+    {% else %}
+    <a href="/auth?next=/ai-tutor" class="btn btn-primary">بچە ژوور دا دگەل OMAR IT AI باخڤی</a>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

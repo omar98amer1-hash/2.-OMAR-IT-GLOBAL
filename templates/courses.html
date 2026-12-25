@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}کۆرس و وانە | OMAR IT{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:20px;">
+  <div><h1>کۆرس و وانێن سایبەر سکیوریتی</h1><p style="color:var(--muted);">ژ قۆناغا بن سفرێ دەستپێبکە تا ئاستێ پرۆفێشناڵ.</p></div>
+  <form method="GET" action="/courses" style="display:flex;gap:8px;flex-wrap:wrap;">
+    <input type="text" name="q" value="{{ query }}" placeholder="لێگەڕیان..." style="width:210px;">
+    <select name="track" style="width:170px;">
+      <option value="">هەمی ڕێباز</option>
+      <option value="foundations" {% if selected_track == 'foundations' %}selected{% endif %}>بناغە و بن سفرێ</option>
+      <option value="defensive" {% if selected_track == 'defensive' %}selected{% endif %}>بەرگری (Blue Team)</option>
+      <option value="offensive" {% if selected_track == 'offensive' %}selected{% endif %}>هێرشبەری ڕێپێدای (Red Team)</option>
+      <option value="professional" {% if selected_track == 'professional' %}selected{% endif %}>پرۆفێشناڵ</option>
+    </select>
+    <button type="submit" class="btn btn-blue">لێگەڕیان</button>
+    {% if query or selected_track %}<a href="/courses" class="btn btn-outline">پاقژکرن</a>{% endif %}
+  </form>
+</div>
+<div class="grid" style="gap:24px;">
+  {% for c in courses %}
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
+      <div>
+        <span class="badge badge-{{ c.track }}">{{ c.level }}</span>
+        <span class="badge badge-solved" style="margin-right:6px;">{% if c.price_iqd == 0 %}خۆڕایی{% else %}{{ "{:,}".format(c.price_iqd) }} IQD{% endif %}</span>
+        <h2 style="margin-top:6px;">{{ c.title }}</h2>
+        <p style="color:var(--muted);">{{ c.description }}</p>
+      </div>
+      <a href="/quizzes?course_id={{ c.id }}" class="btn btn-outline btn-sm">ئەزموونا کۆرسی</a>
+    </div>
+    <div class="grid grid-3">
+      {% for l in c.lessons %}
+      <a href="/lesson/{{ l.slug }}" class="card" style="background:var(--surface-2);padding:16px;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.8rem;color:var(--blue);">{{ l.duration_min }} خولەک • +{{ l.xp_reward }} XP</span>
+          {% if l.completed %}<span class="badge badge-solved">✓ تەمامبوو</span>{% endif %}
+        </div>
+        <strong style="color:var(--text);">{{ l.title }}</strong>
+        <span style="font-size:0.86rem;color:var(--muted);">{{ l.summary }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

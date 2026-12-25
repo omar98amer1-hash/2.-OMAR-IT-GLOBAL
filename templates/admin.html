@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}پانێلا ئەدمینی | OMAR IT{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+  <div><h1>پانێلا ڕێڤەبرنا تەمام — OMAR IT Owner Control</h1><p style="color:var(--muted);">کۆنترۆڵا ١٠٠٪ ل سەر کۆرس، وانە، وێنە، تاقیگەهـ، پرۆژە، بها، ڕاگەهاندن، قوتابی و OMAR IT AI.</p></div>
+  <button type="button" class="btn btn-blue btn-sm" id="refreshAdminBtn">نویکرن ↻</button>
+</div>
+<section class="grid grid-4" id="adminStats" style="margin-bottom:20px;"></section>
+
+<div class="tabs" data-tab-group="admin-tabs">
+  <button type="button" class="tab-btn active" data-tab="adm-courses">کۆرس</button>
+  <button type="button" class="tab-btn" data-tab="adm-lessons">وانە</button>
+  <button type="button" class="tab-btn" data-tab="adm-media">وێنە (Media)</button>
+  <button type="button" class="tab-btn" data-tab="adm-labs">تاقیگەهـ</button>
+  <button type="button" class="tab-btn" data-tab="adm-quizzes">ئەزموون</button>
+  <button type="button" class="tab-btn" data-tab="adm-projects">پرۆژە</button>
+  <button type="button" class="tab-btn" data-tab="adm-pricing">بها و ڕاگەهاندن</button>
+  <button type="button" class="tab-btn" data-tab="adm-ai">ڕێڤەبرنا OMAR IT AI</button>
+  <button type="button" class="tab-btn" data-tab="adm-users">قوتابی</button>
+  <button type="button" class="tab-btn" data-tab="adm-messages">پەیام</button>
+</div>
+
+<section id="adm-courses" class="tab-panel active"><div class="grid" style="grid-template-columns:1fr 2fr;align-items:start;">
+  <div class="card"><h3>زێدەکرنا کۆرسی</h3><form id="adminCourseForm">
+    <div class="form-group"><label>ناڤونیشان</label><input name="title" required></div>
+    <div class="form-group"><label>وەسف</label><textarea name="description" required></textarea></div>
+    <div class="form-group"><label>ئاست</label><input name="level" value="ئاستێ نوی" required></div>
+    <div class="form-group"><label>بها (IQD — 0 بۆ خۆڕایی)</label><input type="number" name="price_iqd" value="0" min="0"></div>
+    <div class="form-group"><label>لینکێ وێنەی</label><input name="image_url" value="/static/images/track-foundations.svg" style="direction:ltr;"></div>
+    <div class="form-group"><label>ڕێباز</label><select name="track"><option value="foundations">foundations</option><option value="defensive">defensive</option><option value="offensive">offensive</option><option value="professional">professional</option></select></div>
+    <button type="submit" class="btn btn-green btn-sm" style="width:100%;">زێدەکرن</button>
+  </form></div>
+  <div class="card table-wrap"><table><thead><tr><th>ID</th><th>کۆرس</th><th>بها</th><th>کردار</th></tr></thead><tbody id="admCoursesBody"></tbody></table></div>
+</div></section>
+
+<section id="adm-lessons" class="tab-panel"><div class="grid" style="grid-template-columns:1fr 2fr;align-items:start;">
+  <div class="card"><h3>زێدەکرنا وانێ</h3><form id="adminLessonForm">
+    <div class="form-group"><label>کۆرس</label><select name="course_id" id="admLessonCourseSelect" required></select></div>
+    <div class="form-group"><label>ناڤونیشان</label><input name="title" required></div>
+    <div class="form-group"><label>کورتە</label><input name="summary" required></div>
+    <div class="form-group"><label>وێنە یان نەخشە (ئارەزوومەندانە)</label><input name="diagram_url" placeholder="/static/uploads/..." style="direction:ltr;"></div>
+    <div class="form-group"><label>ناڤەرۆک (HTML)</label><textarea name="content_html" required></textarea></div>
+    <div class="form-group"><label>فەرمان</label><textarea name="commands_text" style="direction:ltr;"></textarea></div>
+    <div class="form-group"><label>XP</label><input type="number" name="xp_reward" value="35"></div>
+    <button type="submit" class="btn btn-green btn-sm" style="width:100%;">زێدەکرن</button>
+  </form></div>
+  <div class="card table-wrap"><table><thead><tr><th>ID</th><th>وانە</th><th>کۆرس</th><th>کردار</th></tr></thead><tbody id="admLessonsBody"></tbody></table></div>
+</div></section>
+
+<section id="adm-media" class="tab-panel"><div class="grid" style="grid-template-columns:1fr 2fr;align-items:start;">
+  <div class="card"><h3>بارکرنا وێنێن نوی (Image Upload)</h3>
+    <p style="color:var(--muted);font-size:0.86rem;margin-bottom:10px;">وێنێن PNG, JPG, WEBP, SVG بار بکە و لینکێ وان د کۆرس و وانان دا بکاربینە.</p>
+    <form id="adminMediaForm"><div class="form-group"><input type="file" name="file" accept=".png,.jpg,.jpeg,.webp,.gif,.svg" required></div><button type="submit" class="btn btn-green btn-sm" style="width:100%;">بارکرنا وێنەی</button></form>
+  </div>
+  <div class="card"><h3 style="margin-bottom:10px;">وێنێن بارکری</h3><div id="admMediaGrid" class="grid grid-3"></div></div>
+</div></section>
+
+<section id="adm-labs" class="tab-panel"><div class="grid" style="grid-template-columns:1fr 2fr;align-items:start;">
+  <div class="card"><h3>زێدەکرنا تاقیگەهێ</h3><form id="adminLabForm">
+    <div class="form-group"><label>ناڤ</label><input name="title" required></div>
+    <div class="form-group"><label>پۆلێن</label><select name="category"><option value="linux">linux</option><option value="defensive">defensive</option><option value="offensive">offensive</option><option value="crypto">crypto</option><option value="network">network</option></select></div>
+    <div class="form-group"><label>ئاست</label><select name="difficulty"><option value="beginner">beginner</option><option value="intermediate">intermediate</option><option value="advanced">advanced</option></select></div>
+    <div class="form-group"><label>جۆر</label><select name="lab_type"><option value="terminal">terminal</option><option value="sqli">sqli</option><option value="logs">logs</option><option value="crypto">crypto</option><option value="network">network</option></select></div>
+    <div class="form-group"><label>سیناریۆ</label><textarea name="scenario" required></textarea></div>
+    <div class="form-group"><label>ئاماژە</label><input name="hints" required></div>
+    <div class="form-group"><label>Flag</label><input name="flag" placeholder="OMARIT{...}" required style="direction:ltr;"></div>
+    <div class="form-group"><label>XP</label><input type="number" name="xp_reward" value="70"></div>
+    <button type="submit" class="btn btn-green btn-sm" style="width:100%;">زێدەکرن</button>
+  </form></div>
+  <div class="card table-wrap"><table><thead><tr><th>ID</th><th>تاقیگەهـ</th><th>پۆلێن</th><th>کردار</th></tr></thead><tbody id="admLabsBody"></tbody></table></div>
+</div></section>
+
+<section id="adm-quizzes" class="tab-panel"><div class="grid" style="grid-template-columns:1fr 2fr;align-items:start;">
+  <div class="card"><h3>زێدەکرنا پرسیارێ</h3><form id="adminQuizForm">
+    <div class="form-group"><label>کۆرس</label><select name="course_id" id="admQuizCourseSelect" required></select></div>
+    <div class="form-group"><label>پرسیار</label><input name="question" required></div>
+    <div class="form-group"><label>A</label><input name="option_a" required></div>
+    <div class="form-group"><label>B</label><input name="option_b" required></div>
+    <div class="form-group"><label>C</label><input name="option_c" required></div>
+    <div class="form-group"><label>D</label><input name="option_d" required></div>
+    <div class="form-group"><label>دروست</label><select name="correct_option"><option value="a">A</option><option value="b">B</option><option value="c">C</option><option value="d">D</option></select></div>
+    <div class="form-group"><label>شڕۆڤە</label><textarea name="explanation" required></textarea></div>
+    <button type="submit" class="btn btn-green btn-sm" style="width:100%;">زێدەکرن</button>
+  </form></div>
+  <div class="card table-wrap"><table><thead><tr><th>ID</th><th>پرسیار</th><th>کۆرس</th><th>کردار</th></tr></thead><tbody id="admQuizzesBody"></tbody></table></div>
+</div></section>
+
+<section id="adm-projects" class="tab-panel"><div class="grid" style="grid-template-columns:1fr 2fr;align-items:start;">
+  <div class="card"><h3>زێدەکرنا پرۆژەی</h3><form id="adminProjectForm">
+    <div class="form-group"><label>ناڤ</label><input name="title" required></div>
+    <div class="form-group"><label>ئاست</label><select name="difficulty"><option value="beginner">beginner</option><option value="intermediate">intermediate</option><option value="advanced">advanced</option></select></div>
+    <div class="form-group"><label>ڕێباز</label><select name="track"><option value="foundations">foundations</option><option value="defensive">defensive</option><option value="offensive">offensive</option><option value="professional">professional</option></select></div>
+    <div class="form-group"><label>وەسف</label><textarea name="description" required></textarea></div>
+    <div class="form-group"><label>پێنگاڤ</label><textarea name="steps_text" required></textarea></div>
+    <div class="form-group"><label>Deliverable</label><input name="deliverable" required></div>
+    <div class="form-group"><label>XP</label><input type="number" name="xp_reward" value="100"></div>
+    <button type="submit" class="btn btn-green btn-sm" style="width:100%;">زێدەکرن</button>
+  </form></div>
+  <div class="card table-wrap"><table><thead><tr><th>ID</th><th>پرۆژە</th><th>ئاست</th><th>کردار</th></tr></thead><tbody id="admProjectsBody"></tbody></table></div>
+</div></section>
+
+<section id="adm-pricing" class="tab-panel"><div class="grid grid-2">
+  <div class="card">
+    <h3 style="margin-bottom:10px;">ڕێڤەبرنا پلانێن بهایی</h3>
+    <form id="adminPricingForm" style="margin-bottom:14px;">
+      <div class="form-group"><input name="name" placeholder="ناڤێ پلانێ" required></div>
+      <div class="form-group"><input type="number" name="price_iqd" placeholder="بها ب IQD" value="25000" required></div>
+      <div class="form-group"><input name="billing_cycle" value="هەیڤانە" required></div>
+      <div class="form-group"><textarea name="features_text" placeholder="تایبەتمەندی (هەر ڕێزەک تایبەتمەندییەک)" required></textarea></div>
+      <button type="submit" class="btn btn-green btn-sm">زێدەکرنا پلانێ</button>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>پلان</th><th>بها</th><th>کردار</th></tr></thead><tbody id="admPricingBody"></tbody></table></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:10px;">ڕێڤەبرنا ڕاگەهاندنان (Announcements)</h3>
+    <form id="adminAnnounceForm" style="margin-bottom:14px;">
+      <div class="form-group"><input name="title" placeholder="سەردێڕێ ڕاگەهاندنێ" required></div>
+      <div class="form-group"><textarea name="body" placeholder="ناڤەرۆکا ڕاگەهاندنێ" required></textarea></div>
+      <div class="form-group"><input name="link_url" value="/courses" style="direction:ltr;"></div>
+      <button type="submit" class="btn btn-blue btn-sm">بڵاوکرنا ڕاگەهاندنێ</button>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>ڕاگەهاندن</th><th>ڕەوش</th><th>کردار</th></tr></thead><tbody id="admAnnounceBody"></tbody></table></div>
+  </div>
+</div></section>
+
+<section id="adm-ai" class="tab-panel"><div class="grid grid-2">
+  <div class="card">
+    <h3 style="margin-bottom:10px;">ڕێکخستنێن OMAR IT AI و مالپەڕی</h3>
+    <div id="aiKeyStatusBox" style="margin-bottom:12px;"></div>
+    <form id="adminSettingsForm">
+      <div class="form-group"><label>ناڤێ مالپەڕی</label><input name="site_title" id="setSiteTitle" required></div>
+      <div class="form-group"><label>دروشما سەرەکی</label><input name="site_tagline" id="setSiteTagline" required></div>
+      <div class="form-group"><label>کاراکرنا OMAR IT AI</label><select name="ai_enabled" id="setAiEnabled"><option value="true">کارا (Enabled)</option><option value="false">ڕاگرتی (Disabled)</option></select></div>
+      <div class="form-group"><label>مۆدێلێ Backend AI</label><input name="ai_model" id="setAiModel" style="direction:ltr;" required></div>
+      <div class="form-group"><label>سنورێ پرسیارێن ڕۆژانە بۆ هەر قوتابیەکی</label><input type="number" name="ai_daily_limit" id="setAiLimit" min="1" max="500" required></div>
+      <div class="form-group"><label>ڕێنمایا کەسایەتیا OMAR IT AI (System Prompt)</label><textarea name="ai_system_prompt" id="setAiPrompt" required></textarea></div>
+      <button type="submit" class="btn btn-primary">هەڵگرتنا ڕێکخستنان</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:10px;">تۆمارا دویماهیک پرسیارێن OMAR IT AI</h3>
+    <div class="table-wrap"><table><thead><tr><th>قوتابی</th><th>پرسیار</th><th>دۆخ</th></tr></thead><tbody id="admAiLogsBody"></tbody></table></div>
+  </div>
+</div></section>
+
+<section id="adm-users" class="tab-panel"><div class="card table-wrap"><table><thead><tr><th>ID</th><th>بکارهێنەر</th><th>ئیمەیل</th><th>ڕۆڵ</th><th>XP</th><th>ڕەوش</th><th>کردار</th></tr></thead><tbody id="admUsersBody"></tbody></table></div></section>
+<section id="adm-messages" class="tab-panel"><div class="card table-wrap"><table><thead><tr><th>ID</th><th>ناڤ / ئیمەیل</th><th>بابەت و پەیام</th><th>ڕەوش</th><th>کردار</th></tr></thead><tbody id="admMessagesBody"></tbody></table></div></section>
+{% endblock %}

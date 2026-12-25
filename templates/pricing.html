@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}بها و پلانێن بەشداربوونێ | OMAR IT{% endblock %}
+{% block content %}
+<div style="text-align:center;margin-bottom:28px;">
+  <h1>پلان و بهایێن ئەکادیمیا OMAR IT</h1>
+  <p style="color:var(--muted);">ژ قۆناغا خۆڕایی دەستپێبکە یان پلانا PRO هەڵبژێرە بۆ دەستگەهشتنا تەمام.</p>
+</div>
+<div class="grid grid-3">
+  {% for p in plans %}
+  <div class="card" style="display:flex;flex-direction:column;gap:12px;{% if p.is_featured %}border-color:var(--crimson);{% endif %}">
+    {% if p.badge %}<span class="badge {% if p.is_featured %}badge-offensive{% else %}badge-foundations{% endif %}">{{ p.badge }}</span>{% endif %}
+    <h2>{{ p.name }}</h2>
+    <div style="font-size:1.75rem;font-weight:800;color:var(--blue);">{% if p.price_iqd == 0 %}خۆڕایی{% else %}{{ "{:,}".format(p.price_iqd) }} IQD{% endif %} <small style="font-size:0.82rem;color:var(--muted);">/ {{ p.billing_cycle }}</small></div>
+    <ul style="padding-right:20px;color:#dbe4ff;flex:1;">
+      {% for line in p.features_text.splitlines() %}{% if line.strip() %}<li style="margin-bottom:6px;">{{ line.strip() }}</li>{% endif %}{% endfor %}
+    </ul>
+    <a href="{% if p.price_iqd == 0 %}/auth{% else %}/contact{% endif %}" class="btn {% if p.is_featured %}btn-primary{% else %}btn-blue{% endif %}">{% if p.price_iqd == 0 %}دەستپێبکە ب خۆڕایی{% else %}پەیوەندی بۆ کاراکرنێ{% endif %}</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}داشبۆرد | OMAR IT{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+  <div><h1>ب خێر هاتی، {{ user.full_name }}</h1><p style="color:var(--muted);">پلە: <strong style="color:var(--blue);">{{ rank.title }}</strong> • {{ user.xp }} XP</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="/courses" class="btn btn-blue btn-sm">کۆرس</a><a href="/labs" class="btn btn-primary btn-sm">تاقیگەهـ</a><a href="/ai-tutor" class="btn btn-green btn-sm">OMAR IT AI</a></div>
+</div>
+<div class="grid grid-4" style="margin-bottom:22px;">
+  <div class="card stat-box"><div class="num">{{ user.xp }}</div><div class="lbl">خاڵێن XP</div></div>
+  <div class="card stat-box"><div class="num">{{ completed_lessons|length }} / {{ total_lessons }}</div><div class="lbl">وانێن تەمامکری</div></div>
+  <div class="card stat-box"><div class="num">{{ solved_labs|length }} / {{ total_labs }}</div><div class="lbl">تاقیگەهێن چارەسەرکری</div></div>
+  <div class="card stat-box"><div class="num">{{ progress_pct }}%</div><div class="lbl">پێشکەفتن</div></div>
+</div>
+<div class="card" style="margin-bottom:22px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>پێشکەفتنا گشتی</strong><span>{{ progress_pct }}%</span></div><div class="progress-track"><div class="progress-fill" style="width:{{ progress_pct }}%;"></div></div></div>
+<div class="grid grid-2" style="align-items:start;">
+  <div class="card">
+    <h2 style="margin-bottom:12px;">تێبینیێن من (CRUD)</h2>
+    <form id="dashNoteForm" style="margin-bottom:16px;"><div class="form-group"><input type="text" name="title" placeholder="سەردێڕ..." required></div><div class="form-group"><textarea name="body" placeholder="ناڤەرۆک..." required></textarea></div><button type="submit" class="btn btn-green btn-sm">زێدەکرن</button></form>
+    <div id="dashNotesList" style="display:flex;flex-direction:column;gap:10px;">
+      {% for n in notes %}<div class="card" style="background:var(--surface-2);padding:12px;" data-note-card="{{ n.id }}"><div style="display:flex;justify-content:space-between;"><strong>{{ n.title }}</strong><div style="display:flex;gap:6px;"><button type="button" class="btn btn-outline btn-sm edit-note-btn" data-id="{{ n.id }}" data-title="{{ n.title }}" data-body="{{ n.body }}">گوهۆڕین</button><button type="button" class="btn btn-danger btn-sm delete-note-btn" data-id="{{ n.id }}">ژێبرن</button></div></div><p style="font-size:0.86rem;color:var(--muted);margin-top:6px;white-space:pre-wrap;">{{ n.body }}</p></div>{% else %}<p style="color:var(--muted);">هێشتا تێبینی نینن.</p>{% endfor %}
+    </div>
+  </div>
+  <div class="grid" style="gap:20px;">
+    <div class="card"><h2 style="margin-bottom:12px;">پرۆفایل و پاسۆرد</h2>
+      <form id="profileForm"><div class="form-group"><label>ناڤێ تەمام</label><input type="text" name="full_name" value="{{ user.full_name }}" required></div><div class="form-group"><label>پاسۆردێ نوکە</label><input type="password" name="current_password"></div><div class="form-group"><label>پاسۆردێ نوی</label><input type="password" name="new_password" minlength="8"></div><button type="submit" class="btn btn-blue btn-sm">هەڵگرتن</button></form>
+    </div>
+    <div class="card"><h2 style="margin-bottom:12px;">لیستا پێشەنگان</h2>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>ناڤ</th><th>XP</th></tr></thead><tbody>{% for u in leaderboard %}<tr><td>{{ loop.index }}</td><td>{{ u.full_name }}</td><td><strong>{{ u.xp }}</strong></td></tr>{% endfor %}</tbody></table></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

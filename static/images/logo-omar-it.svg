@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#e11d48"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>
+  <path d="M60 8L104 26V58C104 86 84 105 60 114C36 105 16 86 16 58V26L60 8Z" fill="#090e1c" stroke="url(#g1)" stroke-width="5"/>
+  <path d="M60 22L92 35V57C92 78 77 93 60 101C43 93 28 78 28 57V35L60 22Z" fill="#111827" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.55"/>
+  <circle cx="60" cy="53" r="14" stroke="#38bdf8" stroke-width="3.5"/>
+  <path d="M53 53L58 58L68 47" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="88" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-weight="bold" font-size="13">OMAR IT</text>
+</svg>

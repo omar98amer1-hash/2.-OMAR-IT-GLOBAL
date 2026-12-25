@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#090d1a"/><stop offset="100%" stop-color="#131c31"/></linearGradient>
+  <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+  <rect width="640" height="380" rx="20" fill="url(#bg)"/>
+  <g stroke="#1e293b" stroke-width="1"><line x1="0" y1="95" x2="640" y2="95"/><line x1="0" y1="190" x2="640" y2="190"/><line x1="0" y1="285" x2="640" y2="285"/><line x1="160" y1="0" x2="160" y2="380"/><line x1="320" y1="0" x2="320" y2="380"/><line x1="480" y1="0" x2="480" y2="380"/></g>
+  <line x1="160" y1="190" x2="320" y2="190" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <line x1="320" y1="190" x2="485" y2="105" stroke="#10b981" stroke-width="2.5"/>
+  <line x1="320" y1="190" x2="485" y2="275" stroke="#f43f5e" stroke-width="2.5"/>
+  <rect x="34" y="136" width="150" height="108" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="109" y="172" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold">OMAR IT AI</text>
+  <text x="109" y="196" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">Smart Cyber Tutor</text>
+  <text x="109" y="218" text-anchor="middle" fill="#10b981" font-family="monospace" font-size="11">Badini Kurdish</text>
+  <path d="M320 110L386 136V186C386 228 356 260 320 274C284 260 254 228 254 186V136L320 110Z" fill="#0f172a" stroke="url(#ac)" stroke-width="4"/>
+  <text x="320" y="182" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="18" font-weight="bold">OMAR IT</text>
+  <text x="320" y="206" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="11">ZERO TO PRO</text>
+  <rect x="454" y="58" width="152" height="94" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <text x="530" y="92" text-anchor="middle" fill="#10b981" font-family="monospace" font-size="13" font-weight="bold">BLUE TEAM</text>
+  <text x="530" y="114" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">SOC • SIEM • UFW</text>
+  <text x="530" y="134" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">Defense &amp; Hardening</text>
+  <rect x="454" y="226" width="152" height="94" rx="14" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+  <text x="530" y="260" text-anchor="middle" fill="#f43f5e" font-family="monospace" font-size="13" font-weight="bold">RED TEAM</text>
+  <text x="530" y="282" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">OWASP • SQLi • CTF</text>
+  <text x="530" y="302" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">Authorized Labs</text>
+</svg>

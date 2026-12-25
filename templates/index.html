@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}OMAR IT Cyber Academy | ژ بن سفرێ تا پرۆفێشناڵ{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="badge badge-offensive" style="margin-bottom:10px;">OMAR IT CYBER ACADEMY</span>
+    <h1>{{ site_settings.site_tagline or 'فێری سایبەر سکیوریتی ببە ژ بن سفرێ تا پرۆفێشناڵ — ب کوردی بەهدینی' }}</h1>
+    <p>پلاتفۆرما تایبەتا <strong>OMAR IT</strong> بۆ فێربوونا تۆڕان، لینوکس، بەرگری (Blue Team / SOC)، پێنتێستینگا ئەخلاقی (Red Team)، پرۆژێن پراکتیکی، تاقیگەها ڕاستەوخۆ و یاریدەدەرێ زیرەک <strong>OMAR IT AI</strong>.</p>
+    <div class="hero-actions">
+      <a href="/courses" class="btn btn-primary">دەستپێکرنا کۆرسان</a>
+      <a href="/labs" class="btn btn-blue">تاقیگەها سایبەر</a>
+      <a href="/ai-tutor" class="btn btn-green">پرسیارێ ژ OMAR IT AI بکە</a>
+      {% if not user %}<a href="/auth" class="btn btn-outline">دروستکرنا ئەکاونتی</a>{% endif %}
+    </div>
+  </div>
+  <div><img src="/static/images/hero-cyber-network.svg" alt="OMAR IT Cyber Academy"></div>
+</section>
+
+<section class="grid grid-4" style="margin-bottom:30px;">
+  <div class="card stat-box"><div class="num">{{ stats.courses }}</div><div class="lbl">کۆرسێن سەرەکی</div></div>
+  <div class="card stat-box"><div class="num">{{ stats.lessons }}</div><div class="lbl">وانێن پراکتیکی</div></div>
+  <div class="card stat-box"><div class="num">{{ stats.labs }}</div><div class="lbl">تاقیگەهێن CTF و Lab</div></div>
+  <div class="card stat-box"><div class="num">{{ stats.projects }}</div><div class="lbl">پرۆژێن پراکتیکی</div></div>
+</section>
+
+<section style="margin-bottom:32px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+    <h2>نەخشەڕێکا فێربوونێ (ژ بن سفرێ تا پرۆفێشناڵ)</h2>
+    <a href="/courses" class="btn btn-outline btn-sm">هەمی کۆرس و وانە ←</a>
+  </div>
+  <div class="grid grid-3">
+    {% for c in courses %}
+    <article class="card" style="display:flex;flex-direction:column;gap:12px;">
+      <img src="{{ c.image_url }}" alt="{{ c.title }}" style="border-radius:8px;height:148px;object-fit:cover;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="badge badge-{{ c.track }}">{{ c.level }}</span>
+        <strong style="font-size:0.85rem;color:var(--green);">{% if c.price_iqd == 0 %}خۆڕایی{% else %}{{ "{:,}".format(c.price_iqd) }} IQD{% endif %}</strong>
+      </div>
+      <h3 style="font-size:1.05rem;">{{ c.title }}</h3>
+      <p style="color:var(--muted);font-size:0.9rem;flex:1;">{{ c.description }}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);">
+        <span style="font-size:0.84rem;color:var(--muted);">{{ c.lesson_count }} وانە</span>
+        <a href="/courses?track={{ c.track }}" class="btn btn-blue btn-sm">بچە کۆرسی</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card" style="display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center;">
+  <img src="/static/images/lab-architecture.svg" alt="OMAR IT Lab Architecture">
+  <div>
+    <h2 style="margin-bottom:10px;">تاقیگەها سایبەر + یاریدەدەرێ OMAR IT AI</h2>
+    <p style="color:var(--muted);margin-bottom:14px;">هەمی وانە ب وێنێن فێرکاری، فەرمانێن لینوکس، تاقیگەها SQLi و SOC Log Analysis و پرۆژێن پراکتیکی گرێداینە. هەر پرسیارەکا تە هەبیت د ناڤ هەر وانەیەکێ دا ڕاستەوخۆ ژ <strong>OMAR IT AI</strong> بپرسە.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="/labs" class="btn btn-primary">تاقیگەهێ ڤەکە</a>
+      <a href="/ai-tutor" class="btn btn-outline">OMAR IT AI ڤەکە</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

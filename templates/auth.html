@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}چوونەژوور و تۆمارکرن | OMAR IT{% endblock %}
+{% block content %}
+<div class="card" style="max-width:480px;margin:20px auto;">
+  <div class="tabs" data-tab-group="auth-tabs" style="justify-content:center;">
+    <button type="button" class="tab-btn active" data-tab="login-panel">چوونەژوور (Login)</button>
+    <button type="button" class="tab-btn" data-tab="register-panel">دروستکرنا ئەکاونتی</button>
+  </div>
+  <div id="login-panel" class="tab-panel active">
+    <form id="loginForm" data-next="{{ next_url }}">
+      <div class="form-group"><label>ئیمەیل یان ناڤێ بکارهێنەری</label><input type="text" name="identifier" required style="direction:ltr;"></div>
+      <div class="form-group"><label>پاسۆرد</label><input type="password" name="password" required style="direction:ltr;"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">چوونەژوور</button>
+    </form>
+  </div>
+  <div id="register-panel" class="tab-panel">
+    <form id="registerForm" data-next="{{ next_url }}">
+      <div class="form-group"><label>ناڤێ تەمام</label><input type="text" name="full_name" required></div>
+      <div class="form-group"><label>ناڤێ بکارهێنەری</label><input type="text" name="username" required style="direction:ltr;"></div>
+      <div class="form-group"><label>ئیمەیل</label><input type="email" name="email" required style="direction:ltr;"></div>
+      <div class="form-group"><label>پاسۆرد (کێمتر نەبیت ژ ٨ پیتان)</label><input type="password" name="password" minlength="8" required style="direction:ltr;"></div>
+      <button type="submit" class="btn btn-green" style="width:100%;">دروستکرنا ئەکاونتی</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

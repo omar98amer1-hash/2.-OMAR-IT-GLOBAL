@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }} | OMAR IT{% endblock %}
+{% block content %}
+<div style="margin-bottom:14px;"><a href="/courses">← زڤڕین بۆ کۆرسان</a> • <span style="color:var(--muted);">{{ lesson.course_title }}</span></div>
+<div class="grid" style="grid-template-columns:2fr 1fr;align-items:start;">
+  <article class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+      <div>
+        <span class="badge badge-{{ lesson.course_track }}">{{ lesson.duration_min }} خولەک • +{{ lesson.xp_reward }} XP</span>
+        <h1 style="font-size:1.5rem;margin-top:8px;">{{ lesson.title }}</h1>
+      </div>
+      {% if user %}
+        <button type="button" id="toggleCompleteBtn" data-lesson-id="{{ lesson.id }}" class="btn {% if completed %}btn-green{% else %}btn-primary{% endif %}">
+          {% if completed %}✓ وانە تەمامبوویە (لادان){% else %}تەمامکرنا وانێ (+{{ lesson.xp_reward }} XP){% endif %}
+        </button>
+      {% else %}
+        <a href="/auth?next=/lesson/{{ lesson.slug }}" class="btn btn-primary btn-sm">بچە ژوور دا XP تۆمار بکەی</a>
+      {% endif %}
+    </div>
+
+    {% if lesson.diagram_url %}
+    <div style="margin-bottom:18px;">
+      <img src="{{ lesson.diagram_url }}" alt="{{ lesson.title }}" style="border-radius:10px;border:1px solid var(--border);width:100%;max-height:260px;object-fit:contain;background:#070c17;padding:8px;">
+    </div>
+    {% endif %}
+
+    <div class="lesson-content">{{ lesson.content_html | safe }}</div>
+
+    {% if lesson.commands_text %}
+    <div style="margin-top:20px;">
+      <h3 style="color:var(--green);margin-bottom:8px;">فەرمانێن پراکتیکی</h3>
+      <pre><code>{{ lesson.commands_text }}</code></pre>
+      <a href="/labs" class="btn btn-blue btn-sm">تاقیکرن د تاقیگەها سایبەر دا ←</a>
+    </div>
+    {% endif %}
+
+    <div class="card" style="margin-top:22px;background:var(--surface-2);">
+      <h3 style="color:var(--blue);margin-bottom:8px;">پرسیارێ ل سەر ڤێ وانێ ژ OMAR IT AI بکە</h3>
+      {% if user and ai_enabled %}
+      <form id="inlineAiForm" data-lesson-id="{{ lesson.id }}" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="question" placeholder="پرسیارا خۆ ل سەر ئەڤێ وانێ بنڤیسە..." required style="flex:1;min-width:220px;">
+        <button type="submit" class="btn btn-green btn-sm">بپرسە ژ OMAR IT AI</button>
+      </form>
+      <div id="inlineAiAnswer" style="margin-top:12px;white-space:pre-wrap;color:#dbe4ff;"></div>
+      {% elif not ai_enabled %}
+      <p style="color:var(--muted);">یاریدەدەرێ OMAR IT AI نوکە ژ لایێ ئەدمینی ڤە هاتییە ڕاگرتن.</p>
+      {% else %}
+      <a href="/auth?next=/lesson/{{ lesson.slug }}" class="btn btn-outline btn-sm">بچە ژوور بۆ پرسیارکرن ژ OMAR IT AI</a>
+      {% endif %}
+    </div>
+  </article>
+
+  <aside class="grid" style="gap:18px;">
+    <div class="card">
+      <h3 style="margin-bottom:12px;">وانێن ئەڤی کۆرسی</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        {% for s in siblings %}
+        <a href="/lesson/{{ s.slug }}" style="padding:10px;border-radius:8px;background:{% if s.id == lesson.id %}var(--surface-2){% else %}transparent{% endif %};border:1px solid {% if s.id == lesson.id %}var(--blue){% else %}var(--border){% endif %};color:var(--text);font-size:0.9rem;">{{ s.title }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px;">تێبینیێن من</h3>
+      {% if user %}
+      <form id="lessonNoteForm" data-lesson-id="{{ lesson.id }}" style="margin-bottom:14px;">
+        <div class="form-group"><input type="text" name="title" placeholder="سەردێڕێ تێبینیێ..." required></div>
+        <div class="form-group"><textarea name="body" placeholder="تێبینیێن خۆ بنڤیسە..." required></textarea></div>
+        <button type="submit" class="btn btn-green btn-sm" style="width:100%;">هەڵگرتن</button>
+      </form>
+      <div id="lessonNotesList" style="display:flex;flex-direction:column;gap:10px;">
+        {% for n in notes %}
+        <div class="card" style="background:var(--surface-2);padding:12px;" data-note-card="{{ n.id }}">
+          <div style="display:flex;justify-content:space-between;"><strong>{{ n.title }}</strong><button type="button" class="btn btn-danger btn-sm delete-note-btn" data-id="{{ n.id }}">ژێبرن</button></div>
+          <p style="font-size:0.86rem;color:var(--muted);margin-top:6px;white-space:pre-wrap;">{{ n.body }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}<p style="color:var(--muted);font-size:0.9rem;"><a href="/auth">بچە ژوور</a> بۆ تۆمارکرنا تێبینیان.</p>{% endif %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

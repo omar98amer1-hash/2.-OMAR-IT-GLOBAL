@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}تاقیگەها سایبەر سکیوریتی | OMAR IT{% endblock %}
+{% block content %}
+<div style="margin-bottom:20px;">
+  <h1>تاقیگەها پراکتیکی یا OMAR IT (Cyber Lab)</h1>
+  <p style="color:var(--muted);">ژینگەهەکا جوداکری و یاسایی بۆ فەرمانێن لینوکس، Nmap، SQL Injection Sandbox، شڕۆڤەکرنا لۆگێن SOC و ئامرازێن ڕاستەوخۆ.</p>
+</div>
+<div class="tabs" data-tab-group="lab-tabs">
+  <button type="button" class="tab-btn active" data-tab="tab-terminal">تێرمیناڵا لینوکس و Nmap</button>
+  <button type="button" class="tab-btn" data-tab="tab-sqli">تاقیگەها SQL Injection</button>
+  <button type="button" class="tab-btn" data-tab="tab-soc">لێکۆڵینا SOC Blue Team</button>
+  <button type="button" class="tab-btn" data-tab="tab-tools">ئامراز (Hash / Base64 / Subnet / Password)</button>
+  <button type="button" class="tab-btn" data-tab="tab-challenges">تاقیگەهێن CTF و Flag</button>
+</div>
+
+<section id="tab-terminal" class="tab-panel active"><div class="card">
+  <h2 style="margin-bottom:8px;">تێرمیناڵا تاقیگەها OMAR IT</h2>
+  <p style="color:var(--muted);margin-bottom:12px;">نموونە: <code>help</code>، <code>ls -la /var/backups</code>، <code>cat /var/backups/.secret_flag.txt</code>، <code>nmap -sV 10.10.20.5</code>، <code>curl http://10.10.20.5:8080/status</code>، <code>cat /etc/omar-app/audit.conf</code></p>
+  <div class="terminal-box">
+    <div class="terminal-header"><span>student@omar-cyberlab — Isolated Lab Engine</span><span id="termCwd">/home/student</span></div>
+    <div class="terminal-output" id="terminalOutput">OMAR IT Cyber Lab Ready. Type 'help' to begin.</div>
+    <form class="terminal-input-row" id="terminalForm">
+      <span class="terminal-prompt" id="termPrompt">student@omar-lab:~$</span>
+      <input type="text" id="terminalInput" autocomplete="off" placeholder="فەرمانەکێ بنڤیسە..." required>
+      <button type="submit" class="btn btn-green btn-sm">Run</button>
+    </form>
+  </div>
+</div></section>
+
+<section id="tab-sqli" class="tab-panel"><div class="grid grid-2">
+  <div class="card">
+    <h2 style="margin-bottom:8px;">تاقیگەها SQL Injection (In-Memory Sandbox)</h2>
+    <form id="sqliForm">
+      <div class="form-group"><label>دۆخێ تاقیکرنێ</label>
+        <select name="mode"><option value="vulnerable">دۆخێ لاواز (Vulnerable SQL)</option><option value="secure">دۆخێ پاراستی (Parameterized Query)</option></select>
+      </div>
+      <div class="form-group"><label>Username (نموونە: <code>admin' --</code>)</label><input type="text" name="username" placeholder="admin' --" required style="direction:ltr;"></div>
+      <div class="form-group"><label>Password</label><input type="text" name="password" placeholder="test" style="direction:ltr;"></div>
+      <button type="submit" class="btn btn-primary">تاقیکرنا SQL</button>
+    </form>
+  </div>
+  <div class="card"><h3 style="margin-bottom:10px;">ئەنجام و SQL Query</h3><div id="sqliResult" style="color:var(--muted);">ئەنجام دێ ل ڤێرێ دیار بیت.</div></div>
+</div></section>
+
+<section id="tab-soc" class="tab-panel"><div class="grid" style="gap:20px;">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <h2>لۆگێن سێرڤەری (Blue Team SOC)</h2>
+      <form id="socFilterForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input type="text" id="socQuery" placeholder="لێگەڕیان..." style="width:210px;">
+        <select id="socLevel" style="width:140px;"><option value="">هەمی ئاست</option><option value="INFO">INFO</option><option value="WARN">WARN</option><option value="ALERT">ALERT</option><option value="CRITICAL">CRITICAL</option></select>
+        <button type="submit" class="btn btn-blue btn-sm">فلتەر</button>
+      </form>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>دەم</th><th>خزمەت</th><th>ئاست</th><th>IP</th><th>پەیام</th></tr></thead><tbody id="socLogsBody">
+      {% for lg in soc_logs %}
+      <tr><td style="direction:ltr;">{{ lg.ts }}</td><td><code>{{ lg.service }}</code></td><td><span class="badge {% if lg.level in ['ALERT','CRITICAL'] %}badge-offensive{% elif lg.level == 'WARN' %}badge-professional{% else %}badge-foundations{% endif %}">{{ lg.level }}</span></td><td style="direction:ltr;"><code>{{ lg.ip }}</code></td><td style="direction:ltr;text-align:left;font-family:monospace;font-size:0.84rem;">{{ lg.msg }}</td></tr>
+      {% endfor %}
+    </tbody></table></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:10px;">ناردنا ڕاپۆرتا SOC</h3>
+    <form id="socVerifyForm" class="grid grid-3" style="align-items:end;">
+      <div class="form-group" style="margin:0;"><label>IPـێ هێرشبەری</label><input type="text" name="attacker_ip" placeholder="185.x.x.x" required style="direction:ltr;"></div>
+      <div class="form-group" style="margin:0;"><label>جۆرێ هێرشێ</label><input type="text" name="attack_type" placeholder="Brute-Force" required style="direction:ltr;"></div>
+      <button type="submit" class="btn btn-green">پشکنین</button>
+    </form>
+    <div id="socVerifyResult" style="margin-top:12px;"></div>
+  </div>
+</div></section>
+
+<section id="tab-tools" class="tab-panel"><div class="grid grid-2">
+  <div class="card"><h3>١. دروستکەرێ Hash</h3><form id="hashToolForm" style="margin-top:10px;"><div class="form-group"><input type="text" name="text" required placeholder="تێکست..."></div><button type="submit" class="btn btn-blue btn-sm">Hash</button></form><pre id="hashToolOut" style="display:none;"></pre></div>
+  <div class="card"><h3>٢. Base64 / Hex / URL Codec</h3><form id="codecToolForm" style="margin-top:10px;"><div class="form-group"><select name="action"><option value="b64_decode">Base64 Decode</option><option value="b64_encode">Base64 Encode</option><option value="hex_encode">Hex Encode</option><option value="hex_decode">Hex Decode</option><option value="url_encode">URL Encode</option><option value="url_decode">URL Decode</option></select></div><div class="form-group"><textarea name="text" required style="direction:ltr;"></textarea></div><button type="submit" class="btn btn-blue btn-sm">جێبەجێکرن</button></form><pre id="codecToolOut" style="display:none;"></pre></div>
+  <div class="card"><h3>٣. شڕۆڤەکرنا بهێزیا پاسۆردێ</h3><form id="pwToolForm" style="margin-top:10px;"><div class="form-group"><input type="text" name="password" required style="direction:ltr;"></div><button type="submit" class="btn btn-green btn-sm">پشکنین</button></form><div id="pwToolOut" style="margin-top:10px;"></div></div>
+  <div class="card"><h3>٤. IPv4 Subnet Calculator</h3><form id="subnetToolForm" style="margin-top:10px;"><div class="form-group"><input type="text" name="cidr" value="192.168.10.0/24" required style="direction:ltr;"></div><button type="submit" class="btn btn-primary btn-sm">ژمارتن</button></form><pre id="subnetToolOut" style="display:none;"></pre></div>
+</div></section>
+
+<section id="tab-challenges" class="tab-panel"><div class="grid grid-2">
+  {% for lb in labs %}
+  <div class="card" data-lab-card="{{ lb.id }}">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+      <span class="badge badge-{% if lb.category == 'offensive' %}offensive{% elif lb.category == 'defensive' %}defensive{% else %}foundations{% endif %}">{{ lb.category|upper }} • {{ lb.difficulty|upper }} • +{{ lb.xp_reward }} XP</span>
+      {% if lb.solved %}<span class="badge badge-solved">✓ چارەسەربوو</span>{% endif %}
+    </div>
+    <h3>{{ lb.title }}</h3>
+    <p style="color:var(--muted);font-size:0.9rem;margin:8px 0;">{{ lb.scenario }}</p>
+    <details style="margin-bottom:10px;color:var(--amber);font-size:0.86rem;cursor:pointer;"><summary>نیشاندانا ئاماژێ (Hint)</summary><p style="margin-top:6px;">{{ lb.hints }}</p></details>
+    {% if user %}
+    <form class="flag-form" data-lab-id="{{ lb.id }}" style="display:flex;gap:8px;"><input type="text" name="flag" placeholder="OMARIT{...}" required style="direction:ltr;"><button type="submit" class="btn btn-green btn-sm">ناردن</button></form>
+    {% else %}<a href="/auth?next=/labs" class="btn btn-outline btn-sm">بچە ژوور بۆ ناردنا Flag</a>{% endif %}
+  </div>
+  {% endfor %}
+</div></section>
+{% endblock %}

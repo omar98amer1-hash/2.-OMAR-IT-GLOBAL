@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" fill="none">
+  <rect width="560" height="210" rx="14" fill="#09101f" stroke="#1e293b"/>
+  <rect x="26" y="34" width="126" height="142" rx="10" fill="#111b33" stroke="#38bdf8" stroke-width="2"/>
+  <text x="89" y="102" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-weight="bold" font-size="14">CLIENT</text>
+  <text x="89" y="122" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">192.168.1.10</text>
+  <rect x="408" y="34" width="126" height="142" rx="10" fill="#111b33" stroke="#10b981" stroke-width="2"/>
+  <text x="471" y="102" text-anchor="middle" fill="#10b981" font-family="monospace" font-weight="bold" font-size="14">SERVER</text>
+  <text x="471" y="122" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">Port 443 / 22</text>
+  <line x1="158" y1="64" x2="400" y2="64" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="280" y="56" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">1. SYN  ---&gt;</text>
+  <line x1="400" y1="108" x2="158" y2="108" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="280" y="100" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="12" font-weight="bold">&lt;---  2. SYN-ACK</text>
+  <line x1="158" y1="152" x2="400" y2="152" stroke="#10b981" stroke-width="2.5"/>
+  <text x="280" y="144" text-anchor="middle" fill="#10b981" font-family="monospace" font-size="12" font-weight="bold">3. ACK (Connected)  ---&gt;</text>
+</svg>
